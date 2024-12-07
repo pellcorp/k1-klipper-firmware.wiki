@@ -1,4 +1,4 @@
-## Compiling Klipper
+# Compiling Firmware
 
 For K1 we need to prebuild the firmware for the Nozzle, Bed and MCU.  Normally this stuff would be built by klipper on the host (such as a rpi), unfortunately a K1 does not have a gcc compiler and it would probably be pretty slow anyway.
 
