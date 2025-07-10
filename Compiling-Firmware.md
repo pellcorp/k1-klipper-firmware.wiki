@@ -1,12 +1,30 @@
 For K1 series of printers we need to prebuild the firmware for the Nozzle, Bed and MCU.  Normally this stuff would be built by klipper on the host (such as a rpi), unfortunately a K1 does not have a gcc compiler and it would probably be pretty slow anyway.
 
-So we need to prebuild:
+## Setup Docker
 
-- noz, mcu and bed
+You can follow the instructions to get docker on Ubuntu: https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
 
-**Note:** Technically for our purposes we don't actually need to build the bed firmware as we are not using it for leveling, however we will end up merging an open source solution to be able to use the leveling sensors in the bed at some point.
+```
+sudo apt-get update && sudo apt-get install ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin
+```
 
-# Building Nozzle, Bed and Mcu
+Add yourself to the docker group with:
+
+```
+sudo usermod -a -G docker $USER
+```
+
+You will likely have to logout and back in again for this to work, otherwise you will get permission denied when trying to run docker, I strongly recommend **against** using sudo, because the build process writes files locally and if you run as sudo the files will be saved with root permissions and cause issues.
+
+## Building Nozzle, Bed and Mcu
+
+Technically for our purposes we don't actually need to build the `bed` firmware as we are not using it for leveling, but the scripts build it and you can just ignore it.
 
 There are 3 targets to be built:
 
@@ -27,7 +45,7 @@ bed0_110_G21-bed0_012_000.bin  mcu0_120_G32-mcu0_011_000.bin  noz0_120_G30-noz0_
 
 These new firmware need to be committed to the klipper repo
 
-# Reference
+## Reference
 
 - https://github.com/cryoz/K1_Series_Klipper 
 
