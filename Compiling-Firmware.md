@@ -32,6 +32,13 @@ There are 3 targets to be built:
 - nozzle
 - bed
 
+First of all you need to clone the repo locally:
+
+```
+git clone https://github.com/pellcorp/k1-klipper-firmware
+cd k1-klipper-firmware
+```
+
 You can build them all by just running the build.sh script:
 
 ```
