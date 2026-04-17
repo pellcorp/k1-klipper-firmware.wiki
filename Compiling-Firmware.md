@@ -56,7 +56,7 @@ These new firmware need to be committed to the klipper repo
 
 - https://github.com/cryoz/K1_Series_Klipper 
 
-The very useful build.sh script solution from cryoz was merged to this repo to make building all 3 firmware bin much simpler, I adjusted the scripts a little and added the new one for the host.
+The very useful build.sh script solution from cryoz was merged to this repo to make building all 3 firmware bin much simpler, I adjusted the scripts a little.
 
 - https://github.com/xand3r40r93/CR4CU220812S11/blob/v1.2.9.15/usr/share/klipper/src/configs/%E4%B8%B2%E5%8F%A3%E5%8D%87%E7%BA%A7MCU%E5%9B%BA%E4%BB%B6.md
 
